@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phone-health-check"
+version = "0.1.0"
+description = "Kiểm tra sức khỏe điện thoại Android/iOS qua USB, không cần cài app"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "adbutils>=2.0",
+]
+
+[project.optional-dependencies]
+ios = ["pymobiledevice3>=4.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+phc = "phc.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,11 @@
+{
+  "CurrentCapacity": 78,
+  "CycleCount": 612,
+  "DesignCapacity": 3279,
+  "NominalChargeCapacity": 2720,
+  "AppleRawMaxCapacity": 2701,
+  "Temperature": 3150,
+  "Voltage": 3987,
+  "IsCharging": false,
+  "ExternalConnected": true
+}
