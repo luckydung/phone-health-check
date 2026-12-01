@@ -18,8 +18,8 @@ class Status(str, Enum):
 
 
 class Mode(str, Enum):
-    AUTO = "auto"      # tool tự đo
-    MANUAL = "manual"  # người kiểm tra xác nhận
+    AUTO = "auto"      # measured by the tool
+    MANUAL = "manual"  # confirmed by the technician
 
 
 class Category(str, Enum):
@@ -46,7 +46,7 @@ class CheckResult:
 
 
 class HealthCheck(ABC):
-    """Mỗi bài kiểm tra là một class con. Thêm check mới = thêm 1 file + đăng ký trong registry."""
+    """Each check is a subclass. Adding a check = one class + registering it in the registry."""
 
     id: ClassVar[str]
     name: ClassVar[str]
@@ -62,5 +62,5 @@ class HealthCheck(ABC):
     def run(self, device: Device) -> CheckResult: ...
 
     def result(self, status: Status, note: str = "", /, **metrics: Any) -> CheckResult:
-        # positional-only để metric tên "status"/"note" không đụng tham số
+        # positional-only so metrics named "status"/"note" do not clash with parameters
         return CheckResult(self.id, self.name, self.category, status, metrics, note)

@@ -2,11 +2,11 @@ from __future__ import annotations
 
 
 def parse_battery(raw: dict) -> dict:
-    """Chuẩn hóa dict AppleSmartBattery (IORegistry) thành metrics."""
+    """Normalize the AppleSmartBattery (IORegistry) dict into metrics."""
     design = raw.get("DesignCapacity")
-    # NominalChargeCapacity gần với số "Tình trạng pin" trong Cài đặt hơn AppleRawMaxCapacity
+    # NominalChargeCapacity is closer to "Battery Health" in Settings than AppleRawMaxCapacity
     full = raw.get("NominalChargeCapacity") or raw.get("AppleRawMaxCapacity")
-    temp = raw.get("Temperature")  # đơn vị 1/100 °C
+    temp = raw.get("Temperature")  # units of 1/100 °C
     return {
         "level_pct": raw.get("CurrentCapacity"),
         "cycle_count": raw.get("CycleCount"),
@@ -25,7 +25,7 @@ def parse_disk_usage(raw: dict) -> dict | None:
     avail = raw.get("TotalDataAvailable") or raw.get("AmountDataAvailable")
     if not total or avail is None:
         return None
-    gb = 1000**3  # Apple dùng GB thập phân
+    gb = 1000**3  # Apple uses decimal GB
     return {
         "disk_total_gb": round(raw.get("TotalDiskCapacity", 0) / gb, 1) or None,
         "total_gb": round(total / gb, 2),

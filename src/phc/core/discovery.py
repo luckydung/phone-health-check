@@ -1,4 +1,4 @@
-"""Tìm các điện thoại đang cắm USB. Thiếu thư viện nào thì bỏ qua nền tảng đó."""
+"""Find phones connected over USB. A platform whose library is missing is skipped."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def discover() -> tuple[list[Device], list[str]]:
 
         devices += list_ios_devices()
     except ImportError:
-        warnings.append("iOS: chưa cài pymobiledevice3 (pip install -e .[ios])")
+        warnings.append("iOS: pymobiledevice3 not installed (pip install -e .[ios])")
     except Exception as exc:
         warnings.append(f"iOS: {exc}")
 

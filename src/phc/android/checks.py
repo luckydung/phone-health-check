@@ -12,7 +12,7 @@ SYSFS_BATTERY = "/sys/class/power_supply/battery"
 
 class AndroidBatteryCheck(HealthCheck):
     id = "android.battery"
-    name = "Pin"
+    name = "Battery"
     category = Category.BATTERY
     platforms = ANDROID
     weight = 3.0
@@ -20,7 +20,7 @@ class AndroidBatteryCheck(HealthCheck):
     def run(self, device: AndroidDevice) -> CheckResult:
         m = parse_dumpsys_battery(device.shell("dumpsys battery"))
 
-        # Cycle count / dung lượng: nhiều máy chặn sysfs khi không root -> None
+        # Cycle count / capacity: many phones block sysfs without root -> None
         m["cycle_count"] = parse_int(device.read_file(f"{SYSFS_BATTERY}/cycle_count"))
         full = parse_int(device.read_file(f"{SYSFS_BATTERY}/charge_full"))
         design = parse_int(device.read_file(f"{SYSFS_BATTERY}/charge_full_design"))
@@ -31,39 +31,39 @@ class AndroidBatteryCheck(HealthCheck):
             problems.append(f"health={m['health']}")
         grade = T.grade_battery_health(m["health_pct"])
         if grade == "fail":
-            problems.append(f"chai pin {m['health_pct']}%")
+            problems.append(f"battery worn to {m['health_pct']}%")
         elif grade == "warn":
-            warnings.append(f"pin còn {m['health_pct']}%")
+            warnings.append(f"battery at {m['health_pct']}% capacity")
         t = m["temperature_c"]
         if t is not None and t >= T.BATTERY_TEMP_FAIL:
-            problems.append(f"nóng {t}°C")
+            problems.append(f"hot {t}°C")
         elif t is not None and t >= T.BATTERY_TEMP_WARN:
-            warnings.append(f"ấm {t}°C")
+            warnings.append(f"warm {t}°C")
         if m["cycle_count"] and m["cycle_count"] >= T.BATTERY_CYCLE_WARN:
-            warnings.append(f"{m['cycle_count']} chu kỳ sạc")
+            warnings.append(f"{m['cycle_count']} charge cycles")
 
         if problems:
             return self.result(Status.FAIL, "; ".join(problems + warnings), **m)
         if warnings:
             return self.result(Status.WARN, "; ".join(warnings), **m)
-        note = "" if m["health_pct"] else "Không đọc được dung lượng thiết kế (cần root trên máy này)"
+        note = "" if m["health_pct"] else "Could not read design capacity (needs root on this phone)"
         return self.result(Status.PASS, note, **m)
 
 
 class AndroidStorageCheck(HealthCheck):
     id = "android.storage"
-    name = "Bộ nhớ trong"
+    name = "Internal storage"
     category = Category.STORAGE
     platforms = ANDROID
 
     def run(self, device: AndroidDevice) -> CheckResult:
         m = parse_df(device.shell("df -k /data"))
         if not m:
-            return self.result(Status.UNSUPPORTED, "Không parse được df")
+            return self.result(Status.UNSUPPORTED, "Could not parse df output")
         if m["used_pct"] >= T.STORAGE_USED_FAIL:
-            return self.result(Status.FAIL, "Bộ nhớ gần đầy", **m)
+            return self.result(Status.FAIL, "Storage almost full", **m)
         if m["used_pct"] >= T.STORAGE_USED_WARN:
-            return self.result(Status.WARN, "Bộ nhớ sắp đầy", **m)
+            return self.result(Status.WARN, "Storage nearly full", **m)
         return self.result(Status.PASS, **m)
 
 
@@ -76,7 +76,7 @@ class AndroidMemoryCheck(HealthCheck):
     def run(self, device: AndroidDevice) -> CheckResult:
         m = parse_meminfo(device.shell("cat /proc/meminfo"))
         if not m["total_gb"]:
-            return self.result(Status.UNSUPPORTED, "Không đọc được /proc/meminfo")
+            return self.result(Status.UNSUPPORTED, "Could not read /proc/meminfo")
         return self.result(Status.PASS, **m)
 
 
@@ -88,12 +88,12 @@ class AndroidRootCheck(HealthCheck):
 
     def run(self, device: AndroidDevice) -> CheckResult:
         su = device.shell("command -v su 2>/dev/null").strip()
-        verified = device.getprop("ro.boot.verifiedbootstate")  # green = khóa, orange = đã mở
+        verified = device.getprop("ro.boot.verifiedbootstate")  # green = locked, orange = unlocked
         m = {"su_binary": su or None, "verified_boot": verified or None}
         if su:
-            return self.result(Status.FAIL, "Máy đã root", **m)
+            return self.result(Status.FAIL, "Device is rooted", **m)
         if verified == "orange":
-            return self.result(Status.WARN, "Bootloader đã mở khóa", **m)
+            return self.result(Status.WARN, "Bootloader is unlocked", **m)
         return self.result(Status.PASS, **m)
 
 

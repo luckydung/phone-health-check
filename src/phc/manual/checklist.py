@@ -1,4 +1,4 @@
-"""Checklist cho người kiểm tra: những thứ không đo được qua USB (màn hình, loa, camera...)."""
+"""Technician checklist: things that cannot be measured over USB (display, speakers, camera...)."""
 
 from __future__ import annotations
 
@@ -21,27 +21,27 @@ class ManualStep:
 
 
 STEPS: list[ManualStep] = [
-    ManualStep("manual.display", "Màn hình", Category.DISPLAY,
-               "Mở ảnh nền trắng/đen toàn màn hình: có điểm chết, ám màu, burn-in không?"),
-    ManualStep("manual.touch", "Cảm ứng", Category.DISPLAY,
-               "Kéo một icon đi khắp 4 góc và cạnh màn hình: có vùng nào không nhận không?"),
-    ManualStep("manual.speaker", "Loa ngoài + loa trong", Category.AUDIO,
-               "Phát nhạc / gọi thử: âm thanh có rè, nhỏ bất thường không?"),
-    ManualStep("manual.mic", "Micro", Category.AUDIO,
-               "Ghi âm bằng app ghi âm rồi phát lại: có nghe rõ không?"),
-    ManualStep("manual.camera", "Camera trước/sau + flash", Category.CAMERA,
-               "Chụp thử từng camera, bật đèn flash: có lấy nét, có vết mờ không?"),
-    ManualStep("manual.buttons", "Nút cứng", Category.SYSTEM,
-               "Bấm nút nguồn, tăng/giảm âm lượng, gạt rung (iPhone): đều hoạt động?"),
-    ManualStep("manual.vibration", "Rung", Category.SYSTEM, "Bật/tắt chế độ rung: máy có rung?"),
-    ManualStep("manual.biometric", "Face ID / vân tay", Category.SECURITY,
-               "Đăng ký thử khuôn mặt / vân tay: có thành công không?"),
-    ManualStep("manual.charging", "Cổng sạc", Category.BATTERY,
-               "Cắm sạc, lắc nhẹ dây: có bị chập chờn ngắt sạc không?"),
-    ManualStep("manual.sim", "Sóng / SIM", Category.CONNECTIVITY,
-               "Lắp SIM, gọi thử và vào 4G: có sóng, gọi được không?"),
-    ManualStep("manual.truetone", "Thông báo linh kiện không chính hãng", Category.SYSTEM,
-               "Cài đặt > Cài đặt chung > Giới thiệu: có mục 'Lịch sử bộ phận' / linh kiện không xác định?",
+    ManualStep("manual.display", "Display", Category.DISPLAY,
+               "Show a full-screen white/black image: any dead pixels, tint or burn-in?"),
+    ManualStep("manual.touch", "Touch screen", Category.DISPLAY,
+               "Drag an icon across all 4 corners and edges: any area that does not respond?"),
+    ManualStep("manual.speaker", "Loudspeaker + earpiece", Category.AUDIO,
+               "Play music / make a call: is the sound distorted or unusually quiet?"),
+    ManualStep("manual.mic", "Microphone", Category.AUDIO,
+               "Record with a voice recorder app and play it back: is it clear?"),
+    ManualStep("manual.camera", "Front/rear cameras + flash", Category.CAMERA,
+               "Take a photo with each camera and turn on the flash: does it focus, any blur spots?"),
+    ManualStep("manual.buttons", "Hardware buttons", Category.SYSTEM,
+               "Press power, volume up/down and the mute switch (iPhone): do they all work?"),
+    ManualStep("manual.vibration", "Vibration", Category.SYSTEM, "Toggle vibrate mode: does the phone vibrate?"),
+    ManualStep("manual.biometric", "Face ID / fingerprint", Category.SECURITY,
+               "Try enrolling a face / fingerprint: does it succeed?"),
+    ManualStep("manual.charging", "Charging port", Category.BATTERY,
+               "Plug in the charger and wiggle the cable: does charging cut in and out?"),
+    ManualStep("manual.sim", "Signal / SIM", Category.CONNECTIVITY,
+               "Insert a SIM, make a call and use mobile data: is there signal, can you call?"),
+    ManualStep("manual.parts", "Non-genuine parts warning", Category.SYSTEM,
+               "Settings > General > About: any 'Parts and Service History' / unknown part entry?",
                frozenset({Platform.IOS})),
 ]
 
@@ -54,7 +54,7 @@ AskFn = Callable[[ManualStep], tuple[Status, str]]
 
 
 def run_checklist(platform: Platform, ask: AskFn) -> list[CheckResult]:
-    """`ask` do UI cung cấp (CLI, web...) và trả (status, ghi chú)."""
+    """`ask` is supplied by the UI (CLI, web...) and returns (status, note)."""
     results = []
     for step in steps_for(platform):
         status, note = ask(step)

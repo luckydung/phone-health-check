@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "phone-health-check"
 version = "0.1.0"
-description = "Kiểm tra sức khỏe điện thoại Android/iOS qua USB, không cần cài app"
+description = "Health check for Android/iOS phones over USB, no app install needed"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

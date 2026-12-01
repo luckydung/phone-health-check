@@ -1,4 +1,4 @@
-"""Wrapper pymobiledevice3. Mọi import pymobiledevice3 nằm trong file này để dễ đổi khi API thư viện thay đổi."""
+"""pymobiledevice3 wrapper. All pymobiledevice3 imports live here so library API changes stay contained."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from phc.core.device import Device, DeviceInfo, Platform
 
 
 def _resolve(value: Any) -> Any:
-    """Một số bản pymobiledevice3 mới trả coroutine; gọi đồng bộ cho cả hai trường hợp."""
+    """Newer pymobiledevice3 versions return coroutines; call synchronously either way."""
     if inspect.isawaitable(value):
         return asyncio.run(value)
     return value
@@ -35,7 +35,7 @@ class IOSDevice(Device):
         return _resolve(self.lockdown.get_value(domain=domain, key=key))
 
     def battery_registry(self) -> dict:
-        """Đọc AppleSmartBattery từ IORegistry qua dịch vụ diagnostics."""
+        """Read AppleSmartBattery from the IORegistry via the diagnostics service."""
         from pymobiledevice3.services.diagnostics import DiagnosticsService
 
         return _resolve(DiagnosticsService(lockdown=self.lockdown).get_battery()) or {}

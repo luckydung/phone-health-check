@@ -22,7 +22,7 @@ class DeviceInfo:
 
 
 class Device(ABC):
-    """Một điện thoại đang cắm qua USB."""
+    """A phone connected over USB."""
 
     platform: Platform
 

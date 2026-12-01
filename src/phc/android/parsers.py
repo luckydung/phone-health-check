@@ -1,4 +1,4 @@
-"""Hàm thuần (pure) để parse output của adb. Test bằng fixtures, không cần máy thật."""
+"""Pure functions that parse adb output. Tested with fixtures, no real device needed."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def parse_dumpsys_battery(text: str) -> dict:
 
 
 def parse_df(text: str) -> dict | None:
-    """Parse `df -k <path>`; lấy dòng dữ liệu cuối cùng."""
+    """Parse `df -k <path>`; uses the last data line."""
     lines = [l for l in text.strip().splitlines() if l.strip()]
     if len(lines) < 2:
         return None

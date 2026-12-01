@@ -18,7 +18,7 @@ class ScanReport:
 
     @property
     def score(self) -> float | None:
-        """Điểm 0-100, chỉ tính các check có kết quả pass/warn/fail."""
+        """Score 0-100, counting only checks that ended pass/warn/fail."""
         scored = [r for r in self.results if r.status in SCORE]
         if not scored:
             return None
@@ -36,7 +36,7 @@ def run_checks(
             continue
         try:
             res = check.run(device)
-        except Exception as exc:  # một check lỗi không được làm hỏng cả lượt quét
+        except Exception as exc:  # one failing check must not break the whole scan
             res = check.result(Status.ERROR, f"{type(exc).__name__}: {exc}")
         report.results.append(res)
         if on_result:

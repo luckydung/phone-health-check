@@ -1,4 +1,4 @@
-"""Test check + runner bằng thiết bị giả, không cần cắm máy."""
+"""Test checks + runner with fake devices, no phone needed."""
 
 import json
 from pathlib import Path
@@ -75,7 +75,7 @@ def test_android_storage():
 
 def test_ios_battery_warn():
     r = IOSBatteryCheck().run(FakeIOS())
-    assert r.status == Status.WARN  # 83% + 612 chu kỳ
+    assert r.status == Status.WARN  # 83% + 612 cycles
     assert "612" in r.note
 
 

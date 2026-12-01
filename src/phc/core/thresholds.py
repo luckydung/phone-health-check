@@ -1,11 +1,11 @@
-"""Ngưỡng đánh giá dùng chung. Chỉnh ở đây thay vì rải trong từng check."""
+"""Shared grading thresholds. Tune them here instead of inside each check."""
 
-BATTERY_HEALTH_WARN = 85.0   # % dung lượng còn lại so với thiết kế
+BATTERY_HEALTH_WARN = 85.0   # % of design capacity remaining
 BATTERY_HEALTH_FAIL = 75.0
 BATTERY_TEMP_WARN = 40.0     # °C
 BATTERY_TEMP_FAIL = 48.0
 BATTERY_CYCLE_WARN = 500
-STORAGE_USED_WARN = 90.0     # % đã dùng
+STORAGE_USED_WARN = 90.0     # % used
 STORAGE_USED_FAIL = 97.0
 
 

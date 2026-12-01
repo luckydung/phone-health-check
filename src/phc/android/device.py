@@ -17,7 +17,7 @@ class AndroidDevice(Device):
         return self.shell(f"getprop {name}").strip()
 
     def read_file(self, path: str) -> str | None:
-        """Đọc file trên máy, trả None nếu không có quyền / không tồn tại."""
+        """Read a file on the device; None if missing or not permitted."""
         out = self.shell(f"cat {path} 2>/dev/null").strip()
         return out or None
 

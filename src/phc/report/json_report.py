@@ -12,7 +12,7 @@ from phc.core.runner import ScanReport
 def _default(obj):
     if isinstance(obj, Enum):
         return obj.value
-    raise TypeError(f"Không serialize được {type(obj)}")
+    raise TypeError(f"Cannot serialize {type(obj)}")
 
 
 def to_dict(report: ScanReport) -> dict:
